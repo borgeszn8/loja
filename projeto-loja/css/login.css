@@ -1,0 +1,42 @@
+/* =========================================================================
+   login.css — Login e cadastro (layout dividido)
+   ========================================================================= */
+.acesso { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; }
+.acesso__visual { position: relative; overflow: hidden; color: #fff; padding: 48px; display: flex; flex-direction: column; justify-content: space-between;
+  background: radial-gradient(circle at 70% 70%, rgba(243, 201, 207, .35), transparent 45%), radial-gradient(circle at 20% 20%, rgba(201, 164, 92, .22), transparent 40%), linear-gradient(150deg, var(--vinho) 0%, var(--ameixa) 100%); }
+.acesso__visual::before { content: ""; position: absolute; width: 520px; height: 520px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .12); right: -160px; top: -140px; box-shadow: 0 0 0 70px rgba(255, 255, 255, .03); }
+.acesso__visual .logo__nome { color: #fff; font-size: 2rem; }
+.acesso__visual .logo__sub { color: var(--rose); }
+.acesso__visual .logo__icone { filter: brightness(0) invert(1); width: 44px; height: 44px; }
+.acesso__frase { position: relative; z-index: 1; }
+.acesso__frase .pretitulo { color: var(--rose); }
+.acesso__frase h1 { color: #fff; font-size: clamp(2.4rem, 4vw, 3.6rem); font-weight: 500; line-height: 1.05; }
+.acesso__frase p { color: rgba(255, 255, 255, .85); max-width: 420px; }
+.acesso__produtos { position: relative; z-index: 1; display: flex; align-items: flex-end; gap: 0; height: 240px; }
+.acesso__produtos img { width: 34%; margin-right: -8%; filter: drop-shadow(0 16px 22px rgba(0, 0, 0, .3)); }
+.acesso__produtos img:nth-child(2) { transform: translateY(-20px); }
+.acesso__form { display: flex; align-items: center; justify-content: center; padding: 40px 24px; background: var(--creme-2); }
+.card-acesso { width: min(460px, 100%); background: #fff; border-radius: var(--raio-lg); padding: clamp(24px, 4vw, 40px); box-shadow: var(--sombra-2); border: 1px solid var(--borda); }
+.card-acesso h2 { margin-bottom: 4px; }
+.card-acesso--largo { width: min(640px, 100%); }
+.seletor-perfil { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; background: var(--creme); border-radius: var(--pilula); margin: 18px 0; }
+.seletor-perfil label { position: relative; text-align: center; padding: 10px; border-radius: var(--pilula); font-weight: 800; font-size: .9rem; cursor: pointer; color: var(--texto-2); }
+.seletor-perfil input { position: absolute; opacity: 0; }
+.seletor-perfil label:has(input:checked) { background: #fff; color: var(--vinho); box-shadow: var(--sombra-1); }
+.seletor-perfil label:has(input:focus-visible) { outline: 3px solid var(--dourado); }
+.linha-acesso { display: flex; justify-content: space-between; align-items: center; margin: -4px 0 16px; font-size: .86rem; }
+.divisor { display: flex; align-items: center; gap: 12px; color: var(--texto-2); font-size: .8rem; margin: 22px 0 14px; text-transform: uppercase; letter-spacing: .1em; }
+.divisor::before, .divisor::after { content: ""; flex: 1; height: 1px; background: var(--borda); }
+.demo-botoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.demo-botoes .btn { padding: 8px; font-size: .82rem; white-space: normal; }
+.voltar-loja { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; text-decoration: none; font-size: .88rem; margin-bottom: 16px; }
+.voltar-loja svg { width: 16px; height: 16px; }
+#login-aviso, #login-sessao { margin-bottom: 12px; }
+
+@media (max-width: 900px) {
+  .acesso { grid-template-columns: 1fr; }
+  .acesso__visual { padding: 28px 24px; min-height: auto; }
+  .acesso__produtos { display: none; }
+  .acesso__frase h1 { font-size: 2rem; margin-top: 16px; }
+}
+@media (max-width: 480px) { .demo-botoes { grid-template-columns: 1fr; } }

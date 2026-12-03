@@ -1,0 +1,58 @@
+/* =========================================================================
+   carrinho.css — Sacola e checkout
+   ========================================================================= */
+.sacola { display: grid; grid-template-columns: 1fr 380px; gap: 28px; align-items: start; padding: 32px 0; }
+.sacola__resumo { position: sticky; top: calc(var(--cab-altura) + 70px); }
+.resumo .btn { margin-top: 8px; }
+.dica-cupom { font-size: .76rem; margin: -4px 0 12px; }
+.opcoes-frete { display: grid; gap: 8px; margin-bottom: 4px; }
+.opcao-frete { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--borda); border-radius: var(--raio-sm); cursor: pointer; font-size: .86rem; background: #fff; }
+.opcao-frete:has(input:checked) { border-color: var(--vinho); background: var(--rosa-claro); }
+.opcao-frete span { flex: 1; }
+.opcao-frete small { display: block; color: var(--texto-2); }
+.amostras-escolha { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.amostra-op { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px; border: 2px solid var(--borda); border-radius: var(--raio); text-align: center; font-size: .76rem; cursor: pointer; background: #fff; }
+.amostra-op input { position: absolute; top: 6px; left: 6px; }
+.amostra-op img { width: 64px; border-radius: 8px; }
+.amostra-op.ativa { border-color: var(--vinho); background: var(--rosa-claro); }
+
+/* Checkout */
+.etapas { display: flex; justify-content: space-between; gap: 8px; margin: 28px 0; counter-reset: etapa; padding: 0; }
+.etapas li { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: .82rem; font-weight: 700; color: var(--texto-2); position: relative; text-align: center; }
+.etapas li::before { content: ""; position: absolute; top: 18px; left: -50%; right: 50%; height: 2px; background: var(--borda); z-index: 0; }
+.etapas li:first-child::before { display: none; }
+.etapas li span { position: relative; z-index: 1; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--borda-2); font-weight: 800; }
+.etapas li span svg { width: 18px; height: 18px; }
+.etapas li.feita, .etapas li.atual { color: var(--vinho); }
+.etapas li.feita span { background: var(--vinho); border-color: var(--vinho); color: #fff; }
+.etapas li.feita::before, .etapas li.atual::before { background: var(--vinho); }
+.etapas li.atual span { border-color: var(--vinho); box-shadow: 0 0 0 5px var(--rose-3); color: var(--vinho); }
+.checkout { display: grid; grid-template-columns: 1fr 360px; gap: 28px; align-items: start; padding-bottom: 64px; }
+.checkout__resumo { position: sticky; top: calc(var(--cab-altura) + 70px); }
+.checkout__nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+.resumo-itens li { display: grid; grid-template-columns: 48px 1fr auto; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--borda); font-size: .86rem; }
+.resumo-itens li:not(:has(img)) { grid-template-columns: 1fr auto; }
+.resumo-itens img { width: 48px; height: 48px; border-radius: 8px; border: 1px solid var(--borda); }
+.resumo-itens small { display: block; color: var(--texto-2); }
+.opcao-card { background: var(--creme-2); border: 2px solid var(--borda); border-radius: var(--raio); padding: 22px; display: flex; flex-direction: column; gap: 8px; }
+.opcao-card > svg { width: 28px; height: 28px; color: var(--vinho); }
+.opcao-card h3 { margin: 0; }
+.opcao-card--radio { flex-direction: row; align-items: center; gap: 14px; cursor: pointer; padding: 16px 18px; margin-bottom: 10px; }
+.opcao-card--radio input { width: 20px; height: 20px; flex-shrink: 0; }
+.opcao-card--radio span { display: flex; flex-direction: column; gap: 2px; }
+.opcao-card--radio small { color: var(--texto-2); }
+.opcao-card--radio.ativa, .opcao-card--radio:has(input:checked) { border-color: var(--vinho); background: var(--rosa-claro); }
+.opcoes-entrega, .opcoes-pagamento { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-bottom: 16px; }
+.opcoes-pagamento { grid-template-columns: 1fr; }
+.revisao { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+.revisao > div { background: var(--creme-2); border-radius: var(--raio); padding: 16px 18px; }
+.revisao .h3 { font-size: 1.1rem; }
+.confirmacao { text-align: center; max-width: 640px; margin: 0 auto; }
+.confirmacao__icone { width: 84px; height: 84px; border-radius: 50%; background: var(--sucesso-fundo); color: var(--sucesso); display: grid; place-items: center; margin: 0 auto 16px; animation: zoomModal .5s ease; }
+.confirmacao__icone svg { width: 40px; height: 40px; }
+.confirmacao__resumo { text-align: left; margin: 20px 0; }
+.pix-demo { display: flex; gap: 20px; align-items: center; text-align: left; background: var(--creme-2); border-radius: var(--raio); padding: 18px; margin: 16px 0; }
+.qr { display: grid; grid-template-columns: repeat(21, 1fr); width: 150px; height: 150px; flex-shrink: 0; background: #fff; padding: 8px; border-radius: 8px; border: 1px solid var(--borda); }
+.qr i.on { background: var(--texto); }
+.boleto-demo { background: var(--creme-2); border-radius: var(--raio); padding: 18px; margin: 16px 0; }
+.codigo-barras { height: 54px; background: repeating-linear-gradient(90deg, var(--texto) 0 2px, transparent 2px 4px, var(--texto) 4px 7px, transparent 7px 9px, var(--texto) 9px 10px, transparent 10px 13px); }

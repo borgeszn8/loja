@@ -1,0 +1,223 @@
+/* =========================================================================
+   responsividade.css — Ajustes para notebooks, tablets e smartphones
+   ========================================================================= */
+
+/* ---------- Notebooks ---------- */
+@media (max-width: 1200px) {
+  .grade-produtos { grid-template-columns: repeat(3, 1fr); }
+  .carrossel__trilho { grid-auto-columns: calc((100% - 2 * 24px) / 3); }
+  .categorias-linha { grid-template-columns: repeat(4, 1fr); row-gap: 28px; }
+  .mega-menu__grade { grid-template-columns: repeat(4, 1fr); }
+  .rodape__grade { grid-template-columns: 1.2fr repeat(2, 1fr); }
+  .rituais-cards { grid-template-columns: repeat(2, 1fr); }
+  .instagram { grid-template-columns: repeat(3, 1fr); }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .ficha-grade, .atendimento { grid-template-columns: 1fr; }
+  .atendimento__resumo { position: static; }
+  .marcas-trilho { grid-auto-columns: calc((100% - 3 * 24px) / 4); }
+}
+
+/* ---------- Tablets ---------- */
+@media (max-width: 1024px) {
+  :root { --gutter: 20px; }
+  .cabecalho__principal { gap: 16px; }
+  .cabecalho__rotulo { display: none; }
+  .catalogo { grid-template-columns: 1fr; }
+  /* Filtros viram gaveta */
+  .catalogo__btn-filtros { display: inline-flex; }
+  .filtros { position: fixed; top: 0; bottom: 0; left: 0; z-index: 95; width: min(360px, 90vw); max-height: none; border-radius: 0; transform: translateX(-105%); transition: transform .28s ease; display: flex; flex-direction: column; padding: 0; }
+  .filtros.aberto { transform: none; box-shadow: var(--sombra-3); }
+  .filtros__topo { padding: 16px 18px; border-bottom: 1px solid var(--borda); }
+  .filtros__form { flex: 1; overflow-y: auto; padding: 0 18px; }
+  .filtros__fechar { display: inline-flex; }
+  .filtros__rodape { display: flex; gap: 8px; padding: 14px 18px; border-top: 1px solid var(--borda); }
+  .filtros__rodape .btn { flex: 1; }
+  .filtros__fundo.ativo { display: block; position: fixed; inset: 0; z-index: 94; background: rgba(43, 29, 31, .45); }
+  .produto { grid-template-columns: 1fr; gap: 28px; }
+  .galeria { position: static; }
+  .fragrancia__grade, .mv-grade, .rituais-grade, .contato-grade, .duas-colunas, .monte-kit, .sacola, .checkout { grid-template-columns: 1fr; }
+  .sacola__resumo, .checkout__resumo, .monte-kit__resumo { position: static; }
+  .newsletter__inner { grid-template-columns: 1fr; }
+  .hero__inner { grid-template-columns: 1fr 1fr; }
+  .beneficios { grid-template-columns: repeat(2, 1fr); }
+  .grade-3 { grid-template-columns: repeat(2, 1fr); }
+  .quiz-cta { grid-template-columns: 1fr; }
+  .avaliacoes { grid-template-columns: 1fr; }
+  .avaliacoes__resumo { position: static; }
+  .loja-detalhe { grid-template-columns: 1fr; }
+  /* Menu lateral dos painéis vira gaveta */
+  .painel { grid-template-columns: 1fr; }
+  .painel__lateral { position: fixed; left: 0; top: 0; bottom: 0; z-index: 80; width: 280px; transform: translateX(-105%); transition: transform .28s ease; }
+  .painel__lateral.aberto { transform: none; box-shadow: var(--sombra-3); }
+  .painel__fundo-mobile.ativo { display: block; position: fixed; inset: 0; z-index: 79; background: rgba(43, 29, 31, .45); }
+  .painel__toggle { display: inline-flex; }
+  .painel__topo { padding: 12px 20px; }
+  .painel__conteudo { padding: 22px 20px 48px; }
+  .grade-painel, .grade-graficos, .grade-graficos--2 { grid-template-columns: 1fr; }
+  .kpis--6 { grid-template-columns: repeat(2, 1fr); }
+  .atalhos { grid-template-columns: repeat(2, 1fr); }
+  .form-produto { grid-template-columns: 1fr; }
+  .form-produto__img { display: grid; grid-template-columns: 160px 1fr; gap: 16px; align-items: start; }
+  .detalhe-pedido { grid-template-columns: 1fr; }
+}
+
+/* ---------- Smartphones ---------- */
+@media (max-width: 768px) {
+  :root { --gutter: 16px; --cab-altura: 64px; }
+  body { font-size: 15px; }
+  .cabecalho__hamburguer, .cabecalho__busca-mobile { display: inline-flex; }
+  .cabecalho__principal { gap: 4px; min-height: 64px; }
+  .cabecalho__acoes { gap: 0; }
+  .cabecalho__conta { padding: 0; }
+  .logo__nome { font-size: 1.25rem; }
+  .logo__sub { font-size: .52rem; letter-spacing: .2em; }
+  .logo__icone { width: 28px; height: 28px; }
+  .barra-anuncio__texto { min-width: 0; font-size: .76rem; }
+  /* Busca em tela cheia */
+  .busca { display: none; }
+  .busca.busca--aberta { display: flex; position: fixed; inset: 0; z-index: 100; background: var(--creme); padding: 16px; align-items: flex-start; max-width: none; }
+  .busca--aberta input { min-height: 52px; padding-right: 100px; }
+  .busca--aberta .busca__btn { top: 22px; right: 62px; }
+  .busca--aberta .busca__fechar { display: grid; place-items: center; position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 50%; color: var(--vinho); }
+  .busca--aberta .busca__sugestoes { top: 80px; left: 16px; right: 16px; max-height: calc(100vh - 100px); }
+  /* Barra de categorias rolável */
+  .btn-categorias { display: none; }
+  .links-rapidos { gap: 18px; }
+  .cabecalho.compacto .barra-categorias { display: none; }
+  .mega-menu { display: none !important; }
+  /* Grades */
+  .grade-produtos, .grade-produtos--3 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .grade-produtos--lista { grid-template-columns: 1fr; }
+  .card-produto--lista { flex-direction: column; }
+  .card-produto--lista .card-produto__midia { width: 100%; }
+  .card-produto__info { padding: 10px 10px 12px; }
+  .card-produto__nome { font-size: .84rem; }
+  .preco__atual { font-size: 1.05rem; }
+  .preco__parcela { font-size: .72rem; }
+  .card-produto .btn { padding: 8px 10px; font-size: .82rem; }
+  .card-produto__selos { top: 8px; left: 8px; }
+  .selo { font-size: .6rem; padding: 2px 7px; }
+  .carrossel__trilho, .carrossel--5 .carrossel__trilho { grid-auto-columns: 46%; gap: 12px; }
+  .marcas-trilho { grid-auto-columns: 30%; }
+  .setas { display: none; }
+  .grade-2, .grade-3, .grade-4, .campos-2, .campos-3, .promos, .fpv-grade, .revisao, .repor, .opcoes-entrega { grid-template-columns: 1fr; }
+  .fpv-grade { grid-template-columns: repeat(2, 1fr); }
+  .secao { padding: 44px 0; }
+  .secao-vitrine { padding: 40px 0; }
+  h1 { font-size: 2rem; }
+  /* Hero */
+  .hero__slides { min-height: 660px; }
+  .hero__inner { grid-template-columns: 1fr; text-align: center; padding: 24px var(--gutter) 96px; gap: 8px; align-content: center; }
+  .hero__desc { margin-left: auto; margin-right: auto; font-size: .98rem; }
+  .hero__botoes, .hero__selos { justify-content: center; }
+  .hero__botoes .btn { width: 100%; }
+  .hero__selos { gap: 12px; margin-top: 18px; }
+  .hero__produtos { min-height: 210px; order: -1; }
+  .hero__produto { max-width: 130px; }
+  .hero__produto--2 { max-width: 150px; }
+  .hero__pedestal { height: 40px; }
+  .hero__seta { display: none; }
+  /* Categorias como fileira deslizável */
+  .categorias-linha { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 8px; scrollbar-width: none; }
+  .categorias-linha::-webkit-scrollbar { display: none; }
+  .categorias-linha li { flex: 0 0 100px; scroll-snap-align: start; }
+  .categoria-circulo__icone { width: 76px; height: 76px; }
+  .beneficios { grid-template-columns: 1fr 1fr; gap: 14px; padding: 18px 0; }
+  .beneficio svg { width: 24px; height: 24px; }
+  .rituais-cards { grid-template-columns: 1fr 1fr; }
+  .ritual { min-height: 230px; }
+  .promo { padding: 26px; min-height: 220px; }
+  .promo__titulo, .promo p { max-width: 62%; }
+  .promo__imgs { width: 42%; }
+  .instagram { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .ranking__item { grid-template-columns: 26px 54px 1fr; }
+  .ranking__item img { width: 54px; height: 54px; }
+  .ranking__preco { grid-column: 3; }
+  .rodape__grade { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .rodape__marca { grid-column: 1 / -1; }
+  .rodape__base .container { flex-direction: column; }
+  .newsletter__linha { flex-direction: column; }
+  .newsletter__linha .btn { width: 100%; }
+  .cookies { flex-direction: column; align-items: stretch; left: 12px; right: 12px; bottom: 12px; padding: 16px; }
+  .cookies__acoes .btn { flex: 1; }
+  .barra-comparar__inner { flex-direction: column; align-items: stretch; gap: 8px; }
+  .barra-comparar__acoes .btn { flex: 1; }
+  .compra-rapida { grid-template-columns: 110px 1fr; gap: 14px; }
+  .modal__corpo { padding: 18px; }
+  .modal__acoes { padding: 12px 18px 16px; }
+  .modal__acoes .btn { flex: 1; }
+  /* Produto */
+  .galeria { grid-template-columns: 1fr; }
+  .galeria__miniaturas { flex-direction: row; order: 2; overflow-x: auto; }
+  .galeria__mini { width: 64px; flex-shrink: 0; }
+  .galeria__seta { opacity: 1; }
+  .produto__linha-compra { flex-direction: column; }
+  .ficha--2 { grid-template-columns: 1fr; }
+  .medidor { grid-template-columns: 70px 1fr 64px; }
+  .compre-junto__total { margin-left: 0; width: 100%; }
+  .compre-junto__item { width: 100px; }
+  .barra-compra-mobile { display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 56; background: #fff; border-top: 1px solid var(--borda); box-shadow: 0 -6px 20px rgba(0, 0, 0, .08); padding: 10px 16px; align-items: center; justify-content: space-between; gap: 12px; }
+  .barra-compra-mobile strong { display: block; color: var(--vinho); font-size: 1.15rem; }
+  .barra-compra-mobile small { color: var(--texto-2); font-size: .72rem; }
+  body[data-page="produto"] .barra-comparar { bottom: 66px; }
+  body[data-page="produto"] .rodape { padding-bottom: 70px; }
+  /* Sacola / checkout */
+  .item-sacola { grid-template-columns: 72px 1fr; gap: 12px; }
+  .item-sacola img { width: 72px; height: 72px; }
+  .etapas li { font-size: 0; gap: 0; }
+  .etapas li.atual { font-size: .72rem; }
+  .pix-demo { flex-direction: column; text-align: center; }
+  /* Tabelas viram cards */
+  .tabela-wrap { border: 0; background: transparent; overflow: visible; }
+  .tabela thead { display: none; }
+  .tabela, .tabela tbody, .tabela tr, .tabela td { display: block; width: 100%; }
+  .tabela tr { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); margin-bottom: 12px; padding: 8px 4px; }
+  .tabela td { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 1px dashed var(--borda); padding: 8px 12px; text-align: right; }
+  .tabela td:last-child { border-bottom: 0; }
+  .tabela td::before { content: attr(data-label); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; font-weight: 800; color: var(--texto-2); text-align: left; flex-shrink: 0; }
+  .tabela td[data-label=""]::before, .tabela td:not([data-label])::before { display: none; }
+  .tabela .acoes { justify-content: flex-end; }
+  .celula-produto { min-width: 0; text-align: left; }
+  .tabela--form tr { padding: 4px; }
+  .comparar-wrap { overflow-x: auto; }
+  .comparar, .comparar tbody, .comparar tr, .comparar td, .comparar thead { display: revert; }
+  .comparar td, .comparar th { text-align: left; }
+  .comparar td::before { display: none; }
+  /* Painéis */
+  .painel__titulo h1 { font-size: 1.35rem; }
+  .painel__ver-loja { display: none; }
+  .notificacoes__lista { position: fixed; left: 12px; right: 12px; top: 64px; width: auto; }
+  .kpis, .kpis--6 { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi { padding: 14px; flex-direction: column; align-items: flex-start; gap: 8px; }
+  .kpi strong { font-size: 1.15rem; }
+  .atalhos { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .atalho { flex-direction: column; text-align: center; font-size: .8rem; padding: 14px 10px; }
+  .boas-vindas { padding: 18px; }
+  .busca-cliente { flex-direction: column; align-items: stretch; }
+  .diagrama { grid-template-columns: 1fr 1fr; gap: 20px; padding: 0; }
+  .diagrama .no { grid-column: auto !important; grid-row: auto !important; padding: 12px 8px; font-size: .78rem; }
+  .diagrama .no--central { grid-column: 1 / -1 !important; order: -1; }
+  .diagrama__linhas { display: none; }
+  .banner-item { flex-direction: column; align-items: stretch; }
+  .banner-item__prev { width: 100%; }
+  .agenda--semana { grid-template-columns: repeat(7, 160px); }
+  .form-produto__img { grid-template-columns: 1fr; }
+  .banner-categoria__inner { grid-template-columns: 1fr; }
+  .banner-categoria__imgs { display: none; }
+  .banner-marca__inner { flex-direction: column; text-align: center; gap: 16px; }
+  .marca-circulo__logo--grande { width: 110px; }
+  .perfil-equipe { flex-direction: column; }
+  .toasts { left: 12px; right: 12px; top: 12px; max-width: none; }
+}
+
+@media (max-width: 440px) {
+  .cabecalho__fav { display: none; }
+  .logo__sub { display: none; }
+  .btn-icone { min-width: 42px; }
+}
+
+@media (max-width: 380px) {
+  .grade-produtos { gap: 8px; }
+  .kpis, .kpis--6, .atalhos { grid-template-columns: 1fr; }
+  .rituais-cards { grid-template-columns: 1fr; }
+}

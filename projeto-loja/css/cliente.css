@@ -1,0 +1,37 @@
+/* =========================================================================
+   cliente.css — Área da cliente
+   ========================================================================= */
+.boas-vindas { display: flex; align-items: center; gap: 20px; background: linear-gradient(120deg, #fff 0%, var(--rosa-claro) 100%); border: 1px solid var(--borda); border-radius: var(--raio-lg); padding: 24px 28px; margin-bottom: 20px; flex-wrap: wrap; }
+.boas-vindas h2 { margin: 0; font-size: 2rem; }
+.boas-vindas p { margin: 0; }
+.boas-vindas > div:nth-child(2) { flex: 1; min-width: 200px; }
+.nivel-card { min-width: 240px; background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 12px 16px; }
+.nivel-card .pretitulo { color: var(--dourado-escuro); margin-bottom: 6px; }
+.nivel-card small { display: block; color: var(--texto-2); margin-top: 6px; font-size: .78rem; }
+.lista-pedidos li a { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--borda); text-decoration: none; color: var(--texto); }
+.lista-pedidos li:last-child a { border-bottom: 0; }
+.lista-pedidos small { display: block; color: var(--texto-2); }
+.lista-pedidos__dir { margin-left: auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.destaque-sacola { display: flex; align-items: center; gap: 18px; background: var(--rosa-claro); border-color: var(--rose-2); margin-bottom: 20px; flex-wrap: wrap; }
+.destaque-sacola > svg { width: 40px; height: 40px; color: var(--vinho); }
+.destaque-sacola > div { flex: 1; min-width: 200px; }
+.destaque-sacola p { margin: 0; }
+.repor { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.repor li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px; border: 1px solid var(--borda); border-radius: var(--raio); background: var(--creme-2); }
+.fav-item { display: flex; flex-direction: column; gap: 6px; position: relative; }
+.fav-item__sel { margin: 0; font-size: .82rem; }
+.fav-item__aviso { position: absolute; z-index: 2; top: 40px; right: 10px; }
+.fav-item .link-btn { align-self: center; }
+.detalhe-pedido { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; }
+.fidelidade-saldo .saldo { font-family: var(--f-titulo); font-size: 3.4rem; color: var(--vinho); margin: 0; line-height: 1; }
+.fidelidade-saldo .saldo small { font-size: 1.2rem; color: var(--texto-2); }
+.cupons-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.cupom { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 18px; border: 2px dashed var(--rose-2); border-radius: var(--raio); background: var(--rosa-claro); }
+.cupom strong { font-size: 1.1rem; letter-spacing: .08em; color: var(--vinho); }
+.cupom p { margin: 2px 0; font-size: .86rem; }
+.cupom small { color: var(--texto-2); font-size: .76rem; }
+.cupom--off { opacity: .55; border-color: var(--borda-2); background: #fff; }
+.enderecos { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.endereco { border: 1.5px solid var(--borda); border-radius: var(--raio); padding: 16px; background: var(--creme-2); }
+.endereco--principal { border-color: var(--vinho); }
+.endereco p { margin: 8px 0; font-size: .9rem; }

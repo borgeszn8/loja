@@ -1,0 +1,90 @@
+/* =========================================================================
+   atendente.css — Área da consultora (busca, ficha, atendimento, agenda, kanban)
+   ========================================================================= */
+.atalhos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.atalho { display: flex; align-items: center; gap: 12px; padding: 16px 18px; border-radius: var(--raio); background: var(--vinho); color: #fff; text-decoration: none; font-weight: 800; font-size: .9rem; transition: background var(--transicao), transform var(--transicao); }
+.atalho:nth-child(2) { background: var(--ameixa); } .atalho:nth-child(3) { background: var(--ameixa-2); } .atalho:nth-child(4) { background: var(--dourado-escuro); }
+.atalho:hover { color: #fff; transform: translateY(-2px); filter: brightness(1.08); }
+.atalho svg { width: 24px; height: 24px; }
+.busca-cliente { display: flex; gap: 12px; align-items: flex-end; }
+.busca-cliente .campo { flex: 1; margin-bottom: 0; }
+.perfil-equipe { display: flex; gap: 24px; align-items: flex-start; }
+.perfil-equipe > div { flex: 1; }
+
+/* Ficha */
+.ficha-topo { display: flex; align-items: center; gap: 20px; margin-top: 12px; flex-wrap: wrap; }
+.ficha-topo__dados { flex: 1; min-width: 240px; }
+.ficha-topo__dados h2 { margin: 0 0 2px; }
+.ficha-topo__dados p { margin-bottom: 8px; }
+.ficha-topo__acoes { display: flex; gap: 8px; flex-wrap: wrap; }
+.ficha-grade { display: grid; grid-template-columns: 1fr 1.25fr; gap: 20px; margin-top: 20px; }
+.ficha-col > .card + .card { margin-top: 20px; }
+.filtro-canais { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.jornada-lista li + li { margin-top: 2px; }
+.jornada-evento { width: 100%; display: flex; align-items: flex-start; gap: 12px; text-align: left; padding: 12px 10px; border-radius: var(--raio-sm); text-decoration: none; color: var(--texto); font-size: .88rem; position: relative; }
+.jornada-evento:hover { background: var(--rosa-claro); color: var(--texto); }
+.jornada-evento > svg { width: 18px; height: 18px; color: var(--texto-2); margin-top: 8px; flex-shrink: 0; }
+.jornada-evento__txt { flex: 1; }
+.jornada-evento__txt small { display: block; color: var(--texto-2); margin-bottom: 2px; }
+.jornada-evento__icone { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0; color: #fff; background: var(--vinho); }
+.jornada-evento__icone svg { width: 17px; height: 17px; }
+.jornada-evento__icone--site { background: var(--vinho); }
+.jornada-evento__icone--instagram { background: var(--ameixa-2); }
+.jornada-evento__icone--whatsapp { background: #1E7F4F; }
+.jornada-evento__icone--loja { background: var(--dourado-escuro); }
+.jornada-evento__icone--telefone { background: var(--texto-2); }
+.historico > li { padding: 12px 0; border-bottom: 1px solid var(--borda); }
+.historico ul { margin-top: 6px; }
+.historico ul li { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .86rem; color: var(--texto-2); }
+
+/* Atendimento */
+.atendimento { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+.atendimento__principal > .card + .card { margin-top: 20px; }
+.atendimento__resumo { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 8px; }
+.campo--busca-cli { position: relative; }
+.sugestoes-cli { position: absolute; top: 100%; left: 0; right: 0; z-index: 20; background: #fff; border: 1px solid var(--borda); border-radius: var(--raio-sm); box-shadow: var(--sombra-3); max-height: 300px; overflow-y: auto; }
+.sugestoes-cli button { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--borda); }
+.sugestoes-cli button:hover, .sugestoes-cli button:focus { background: var(--rosa-claro); }
+.sugestoes-cli button:disabled { opacity: .5; cursor: not-allowed; }
+.sugestoes-cli button img { width: 40px; height: 40px; border-radius: 8px; }
+.sugestoes-cli small { display: block; color: var(--texto-2); }
+.sugestoes-cli p { padding: 12px; margin: 0; color: var(--texto-2); }
+.cliente-sel { display: flex; align-items: center; gap: 12px; padding: 12px; border: 1.5px solid var(--vinho); border-radius: var(--raio); background: var(--rosa-claro); }
+.cliente-sel > div { flex: 1; }
+.cliente-sel small { display: block; color: var(--texto-2); }
+.atendimento select[multiple] { min-height: 90px; }
+
+/* Kanban */
+.kanban { display: grid; grid-template-columns: repeat(6, minmax(220px, 1fr)); gap: 14px; overflow-x: auto; padding-bottom: 12px; }
+.kanban__col { background: var(--creme); border-radius: var(--raio); padding: 12px; min-height: 360px; border: 2px dashed transparent; transition: border-color var(--transicao); }
+.kanban__col.alvo { border-color: var(--vinho); background: var(--rosa-claro); }
+.kanban__col h3 { font-family: var(--f-texto); font-size: .86rem; font-weight: 800; display: flex; justify-content: space-between; align-items: center; color: var(--texto); }
+.kanban__lista { display: flex; flex-direction: column; gap: 10px; }
+.kanban__card { background: #fff; border-radius: var(--raio-sm); padding: 12px; box-shadow: var(--sombra-1); cursor: grab; display: flex; flex-direction: column; gap: 4px; font-size: .82rem; border-left: 3px solid var(--rose-2); }
+.kanban__card.arrastando { opacity: .5; }
+.kanban__card small { color: var(--texto-2); display: flex; gap: 4px; align-items: center; }
+.kanban__card small svg { width: 13px; height: 13px; }
+.kanban__card > span { color: var(--texto-2); }
+.kanban__rodape { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 4px; }
+.kanban__rodape select { width: auto; max-width: 130px; }
+
+/* Agenda */
+.agenda-barra { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+.agenda-barra strong { text-transform: capitalize; min-width: 170px; text-align: center; }
+.alternar-vista .btn { border: 0; }
+.alternar-vista .btn.ativo { background: var(--vinho); color: #fff; }
+.agenda { display: grid; gap: 10px; }
+.agenda--semana { grid-template-columns: repeat(7, minmax(130px, 1fr)); overflow-x: auto; }
+.agenda--dia { grid-template-columns: 1fr; }
+.agenda__dia { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 12px; min-height: 260px; display: flex; flex-direction: column; gap: 8px; }
+.agenda__dia.hoje { border-color: var(--vinho); box-shadow: 0 0 0 3px var(--rose-3); }
+.agenda__dia h3 { font-family: var(--f-texto); font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--texto-2); display: flex; justify-content: space-between; margin-bottom: 4px; }
+.agenda__dia h3 span { font-family: var(--f-titulo); font-size: 1.4rem; color: var(--vinho); letter-spacing: 0; }
+.agenda__item { text-align: left; padding: 8px 10px; border-radius: 8px; background: var(--rose-3); border-left: 3px solid var(--vinho); font-size: .8rem; display: flex; flex-direction: column; gap: 2px; }
+.agenda__item:hover { filter: brightness(.97); }
+.agenda__item small { color: var(--texto-2); }
+.agenda__item--retirada { background: #F6EBD3; border-color: var(--dourado-escuro); }
+.agenda__item--cancelada { opacity: .5; text-decoration: line-through; }
+.agenda__item--realizada { background: var(--sucesso-fundo); border-color: var(--sucesso); }
+.agenda__item .badge { align-self: flex-start; }
+.agenda__vazio { color: var(--texto-2); font-size: .8rem; margin: auto 0; text-align: center; }

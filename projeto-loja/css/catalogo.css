@@ -1,0 +1,165 @@
+/* =========================================================================
+   catalogo.css — Catálogo, categoria, marcas, kits, comparador, quiz,
+   amostras/consultoria, lojas e contato
+   ========================================================================= */
+
+/* ---------- Layout do catálogo ---------- */
+.catalogo { display: grid; grid-template-columns: 270px 1fr; gap: 32px; padding: 32px 0 64px; align-items: start; }
+.filtros { position: sticky; top: calc(var(--cab-altura) + 70px); max-height: calc(100vh - 160px); overflow-y: auto; background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 18px; scrollbar-width: thin; }
+.filtros__topo { display: flex; justify-content: space-between; align-items: center; }
+.filtros__topo h2 { margin: 0; }
+.filtros__fechar, .filtros__rodape, .catalogo__btn-filtros { display: none; }
+.filtros__fundo { display: none; }
+.filtro { border-bottom: 1px solid var(--borda); }
+.filtro:last-of-type { border-bottom: 0; }
+.filtro summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 0; font-weight: 800; font-size: .9rem; min-height: 44px; }
+.filtro summary::-webkit-details-marker { display: none; }
+.filtro summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--vinho); border-bottom: 2px solid var(--vinho); transform: rotate(45deg); transition: transform var(--transicao); margin-left: auto; }
+.filtro[open] summary::after { transform: rotate(-135deg); }
+.filtro__ops { padding-bottom: 12px; max-height: 260px; overflow-y: auto; }
+.filtro__ops .check { font-size: .86rem; margin-bottom: 6px; text-transform: none; }
+.filtro__ops small { color: var(--texto-2); }
+.filtro__preco { padding: 4px 2px 16px; }
+.filtro__preco-valores { display: flex; justify-content: space-between; font-size: .82rem; color: var(--texto-2); margin-top: 6px; }
+.filtro__preco output { font-weight: 800; color: var(--vinho); }
+.catalogo__barra { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+.catalogo__contador { margin: 0; color: var(--texto-2); }
+.catalogo__contador strong { color: var(--texto); }
+.catalogo__controles { display: flex; align-items: center; gap: 8px; }
+.input--sm { min-height: 40px; padding: 6px 12px; width: auto; border: 1.5px solid var(--borda-2); border-radius: var(--pilula); background: #fff; font-size: .88rem; }
+.input--xs { min-height: 34px; padding: 4px 8px; width: 100%; border: 1.5px solid var(--borda-2); border-radius: var(--raio-sm); background: #fff; font-size: .82rem; }
+.alternar-vista { display: flex; border: 1.5px solid var(--borda-2); border-radius: var(--pilula); padding: 2px; background: #fff; }
+.alternar-vista .btn-icone { min-width: 38px; min-height: 36px; color: var(--texto-2); }
+.alternar-vista .ativo { background: var(--vinho); color: #fff; }
+.alternar-vista .ativo:hover { background: var(--vinho); color: #fff; }
+.chips-ativos { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 18px; }
+.chips-ativos:empty { display: none; }
+.grade-produtos--lista { grid-template-columns: 1fr; }
+.carregar-mais { display: flex; flex-direction: column; align-items: center; gap: 10px; margin-top: 36px; text-align: center; }
+.carregar-mais .progresso { width: 220px; }
+.carregar-mais p { margin: 0; font-size: .86rem; }
+
+/* ---------- Banner de categoria e marca ---------- */
+.banner-categoria, .banner-marca { background: radial-gradient(ellipse at 80% 50%, #6d1a2c 0%, var(--vinho) 60%); color: #fff; overflow: hidden; }
+.banner-categoria__inner { display: grid; grid-template-columns: 1.4fr 1fr; align-items: center; gap: 24px; min-height: 260px; padding-top: 28px; padding-bottom: 28px; }
+.banner-categoria h1, .banner-marca h1 { color: #fff; }
+.banner-categoria h1 em { font-weight: 400; color: var(--rose); font-size: .7em; }
+.banner-categoria p, .banner-marca p { color: rgba(255, 255, 255, .85); max-width: 560px; }
+.banner-categoria__imgs { display: flex; justify-content: center; align-items: flex-end; height: 220px; }
+.banner-categoria__imgs img { width: 40%; margin: 0 -6%; filter: drop-shadow(0 16px 20px rgba(0, 0, 0, .3)); }
+.banner-categoria__imgs img:nth-child(2) { transform: translateY(-16px); z-index: 1; }
+.migalhas--clara, .migalhas--clara a { color: rgba(255, 255, 255, .75); }
+.chips-sub { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.banner-categoria .chip { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .3); }
+.banner-categoria .chip:hover, .banner-categoria .chip.ativo { background: var(--rose); color: var(--vinho); border-color: var(--rose); }
+.banner-marca__inner { display: flex; align-items: center; gap: 36px; padding-top: 36px; padding-bottom: 36px; }
+.banner-marca .pretitulo { color: var(--rose); }
+.marca-circulo__logo--grande { width: 150px; flex-shrink: 0; border-color: var(--dourado); }
+.abas--marca { margin: 20px 0 0; }
+
+/* ---------- Marcas ---------- */
+.az { display: flex; flex-wrap: wrap; gap: 6px; margin: 28px 0; }
+.az .chip { min-width: 40px; justify-content: center; }
+.az .chip:disabled { opacity: .35; cursor: default; }
+.grade-marcas { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 24px; padding-bottom: 64px; }
+.marca-card { background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); padding: 26px 18px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; text-decoration: none; color: var(--texto); transition: all var(--transicao); }
+.marca-card .marca-circulo__logo { width: 110px; font-size: 1.8rem; }
+.marca-card:hover { box-shadow: var(--sombra-2); transform: translateY(-3px); }
+.marca-card:hover .marca-circulo__logo { border-color: var(--dourado); }
+.marca-card small { color: var(--texto-2); }
+
+/* ---------- Monte seu kit ---------- */
+.monte-kit { display: grid; grid-template-columns: 1fr 340px; gap: 24px; align-items: start; }
+.monte-kit__grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
+.kit-op { background: #fff; border: 2px solid var(--borda); border-radius: var(--raio); padding: 10px; display: flex; flex-direction: column; gap: 4px; text-align: center; font-size: .82rem; transition: all var(--transicao); }
+.kit-op img { border-radius: var(--raio-sm); }
+.kit-op strong { color: var(--vinho); }
+.kit-op:hover { border-color: var(--rose-2); }
+.kit-op.ativo { border-color: var(--vinho); box-shadow: 0 0 0 3px var(--rose-3); }
+.monte-kit__resumo { position: sticky; top: calc(var(--cab-altura) + 70px); }
+.kit-caixa { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--rosa-claro); border: 1px dashed var(--rose-2); border-radius: var(--raio); padding: 10px; margin-bottom: 12px; }
+.kit-caixa img, .kit-caixa__vazio { aspect-ratio: 1; border-radius: 8px; }
+.kit-caixa__vazio { display: grid; place-items: center; background: #fff; color: var(--rose-2); }
+.kit-caixa__vazio svg { width: 18px; height: 18px; }
+
+/* ---------- Totais (reutilizado) ---------- */
+.totais { margin: 14px 0; }
+.totais div { display: flex; justify-content: space-between; padding: 6px 0; font-size: .92rem; }
+.totais dt { color: var(--texto-2); }
+.totais dd { margin: 0; font-weight: 700; }
+.totais .desconto dd { color: var(--sucesso); }
+.totais .total { border-top: 1px solid var(--borda); margin-top: 6px; padding-top: 12px; font-size: 1.1rem; }
+.totais .total dt { color: var(--texto); font-weight: 800; }
+.totais .total dd { color: var(--vinho); font-size: 1.3rem; font-weight: 800; }
+
+/* ---------- Comparador ---------- */
+.comparar-wrap { margin: 32px 0 16px; }
+.comparar { font-size: .9rem; min-width: 640px; }
+.comparar th, .comparar td { padding: 14px 16px; border-bottom: 1px solid var(--borda); vertical-align: top; text-align: left; }
+.comparar thead th { background: #fff; vertical-align: bottom; width: 28%; }
+.comparar thead th:first-child { width: 16%; }
+.comparar tbody th { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--texto-2); background: var(--creme-2); white-space: nowrap; }
+.comparar td { text-transform: capitalize; }
+.comparar td.melhor { background: #FBF3E3; font-weight: 800; color: var(--vinho); }
+.comparar__produto { position: relative; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.comparar__produto img { width: 150px; border-radius: var(--raio); border: 1px solid var(--borda); }
+.comparar__nome { font-weight: 800; color: var(--texto); text-decoration: none; line-height: 1.3; }
+.comparar__remover { position: absolute; top: -6px; right: -6px; background: #fff; box-shadow: var(--sombra-1); }
+.comparar-add, .comparar-add-centro { max-width: 340px; }
+.comparar-add-centro { margin: 0 auto 64px; }
+.comparar-add .input { width: 100%; border-radius: var(--raio-sm); }
+
+/* ---------- Quiz ---------- */
+.quiz-wrap { max-width: 860px; margin: 0 auto; padding: 40px 0 72px; }
+.quiz { background: #fff; border-radius: var(--raio-lg); border: 1px solid var(--borda); box-shadow: var(--sombra-2); padding: clamp(24px, 5vw, 48px); }
+.quiz__progresso { display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px; font-size: .84rem; color: var(--texto-2); font-weight: 700; }
+.quiz__pergunta { margin: 0; }
+.quiz__pergunta legend { width: 100%; margin-bottom: 20px; }
+.quiz__ops { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+.quiz__op { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 22px 14px; border: 2px solid var(--borda); border-radius: var(--raio); text-align: center; font-weight: 700; cursor: pointer; transition: all var(--transicao); background: var(--creme-2); }
+.quiz__op input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.quiz__op:hover { border-color: var(--rose-2); background: #fff; }
+.quiz__op.ativa { border-color: var(--vinho); background: var(--rosa-claro); box-shadow: 0 0 0 4px var(--rose-3); }
+.quiz__op:focus-within { outline: 3px solid var(--dourado); outline-offset: 2px; }
+.quiz__op-icone { width: 58px; height: 58px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--vinho); border: 1px solid var(--rose-2); }
+.quiz__op-icone svg { width: 26px; height: 26px; }
+.quiz__nav { display: flex; justify-content: space-between; margin-top: 32px; }
+.quiz-resultado__topo { text-align: center; background: linear-gradient(140deg, var(--vinho), var(--ameixa)); color: #fff; border-radius: var(--raio-lg); padding: 40px 24px; }
+.quiz-resultado__topo h2 { color: #fff; }
+.quiz-resultado__topo h2 em { color: var(--rose); text-transform: capitalize; }
+.quiz-resultado__topo .pretitulo { color: var(--rose); }
+.quiz-resultado__topo p { max-width: 560px; margin-left: auto; margin-right: auto; color: rgba(255, 255, 255, .88); }
+.quiz-resultado__topo .btn-contorno, .quiz-resultado__topo .btn-claro { color: #fff; border-color: rgba(255, 255, 255, .5); }
+.quiz-resultado__topo .btn-claro:hover, .quiz-resultado__topo .btn-contorno:hover { background: rgba(255, 255, 255, .12); color: #fff; }
+
+/* ---------- Amostras e consultoria ---------- */
+.duas-colunas { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; padding: 40px 0 64px; align-items: start; }
+.amostras-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px; margin-bottom: 12px; }
+.amostra-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; padding: 10px; border: 2px solid var(--borda); border-radius: var(--raio); background: #fff; cursor: pointer; font-size: .8rem; transition: all var(--transicao); }
+.amostra-card input { position: absolute; top: 8px; left: 8px; width: 18px; height: 18px; }
+.amostra-card img { width: 80px; border-radius: 8px; }
+.amostra-card small { color: var(--texto-2); text-transform: capitalize; }
+.amostra-card.ativa { border-color: var(--vinho); background: var(--rosa-claro); }
+.horarios { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 18px; }
+.card .h2-card { font-size: 1.8rem; }
+
+/* ---------- Lojas ---------- */
+.lista-lojas { display: grid; gap: 24px; padding: 40px 0 64px; }
+.loja-detalhe { display: grid; grid-template-columns: 340px 1fr; gap: 28px; align-items: center; scroll-margin-top: 140px; }
+.loja-detalhe__mapa { position: relative; height: 230px; border-radius: var(--raio); background: linear-gradient(135deg, #EFE3DA 0 25%, #F6ECE3 25% 50%, #EFE3DA 50% 75%, #F6ECE3 75%) 0 0 / 40px 40px; border: 1px solid var(--borda); display: grid; place-items: center; overflow: hidden; }
+.loja-detalhe__mapa::before { content: ""; position: absolute; width: 140%; height: 18px; background: #fff; transform: rotate(-18deg); opacity: .8; }
+.loja-detalhe__mapa::after { content: ""; position: absolute; width: 18px; height: 140%; background: #fff; transform: rotate(12deg); opacity: .8; }
+.loja-detalhe__pin { position: relative; z-index: 1; width: 52px; height: 52px; border-radius: 50%; background: var(--vinho); color: #fff; display: grid; place-items: center; box-shadow: 0 0 0 10px rgba(74, 13, 26, .15); }
+.loja-detalhe__mapa small { position: absolute; bottom: 8px; right: 10px; font-size: .7rem; color: var(--texto-2); z-index: 1; }
+.loja-detalhe__info p { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+.loja-detalhe__info p svg { width: 18px; height: 18px; color: var(--vinho); flex-shrink: 0; margin-top: 3px; }
+
+/* ---------- Contato / institucional ---------- */
+.contato-grade { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; padding: 40px 0; align-items: start; }
+.canais-contato { display: grid; gap: 12px; }
+.canal-contato { display: flex; gap: 14px; align-items: center; padding: 16px; background: #fff; border: 1px solid var(--borda); border-radius: var(--raio); text-decoration: none; color: var(--texto); }
+.canal-contato svg { width: 26px; height: 26px; color: var(--vinho); }
+.canal-contato small { display: block; color: var(--texto-2); }
+.institucional { padding-bottom: 64px; }
+.institucional .acordeao { background: #fff; border-radius: var(--raio); border: 1px solid var(--borda); padding: 0 22px; }
+.institucional details { scroll-margin-top: 150px; }

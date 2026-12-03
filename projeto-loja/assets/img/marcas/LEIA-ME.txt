@@ -1,0 +1,2 @@
+Pasta reservada para as imagens oficiais (marcas) — AINDA EM DEFINIÇÃO.
+No protótipo, as imagens são ilustrações SVG geradas por js/main.js (imagemProduto).

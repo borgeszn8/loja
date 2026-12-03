@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Perfumes, body splash e cosméticos | Nome da Marca</title>
+  <meta name="description" content="Perfumaria e boutique de beleza: perfumes importados e nacionais, body splash, hidratantes, skincare, maquiagem e kits para presente.">
+  <meta name="theme-color" content="#4A0D1A">
+  <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsividade.css">
+</head>
+<body data-layout="loja" data-page="home">
+<div id="cabecalho"></div>
+<main id="conteudo">
+  <h1 class="sr-only"><span data-brand>Nome da Marca</span> — perfumes, body splash e cosméticos</h1>
+  <div id="hero"></div>
+
+  <section class="faixa-beneficios" aria-label="Benefícios"><div class="container"><ul class="beneficios" id="beneficios"></ul></div></section>
+
+  <section class="secao secao--branca" aria-labelledby="t-cat">
+    <div class="container">
+      <div class="cabecalho-secao"><div class="cabecalho-secao__titulo"><h2 id="t-cat">Compre por categoria</h2><a class="ver-todos" href="pages/catalogo.html">Ver catálogo <i data-lucide="arrow-right"></i></a></div></div>
+      <ul class="categorias-linha" id="categorias-home"></ul>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-marcas">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <div class="cabecalho-secao__titulo"><h2 id="t-marcas">Navegue por marca</h2><a class="ver-todos" href="pages/marcas.html">Ver todas as marcas <i data-lucide="arrow-right"></i></a></div>
+        <div class="setas"><button class="seta" data-carrossel="marcas" data-dir="-1" aria-label="Marcas anteriores"><i data-lucide="chevron-left"></i></button><button class="seta" data-carrossel="marcas" data-dir="1" aria-label="Próximas marcas"><i data-lucide="chevron-right"></i></button></div>
+      </div>
+      <div class="carrossel" id="marcas"><div class="carrossel__trilho marcas-trilho" id="marcas-trilho"></div></div>
+    </div>
+  </section>
+
+  <div id="vitrines"></div>
+
+  <section class="secao secao--branca" aria-labelledby="t-rituais">
+    <div class="container">
+      <div class="cabecalho-secao"><div class="cabecalho-secao__titulo"><h2 id="t-rituais">Rituais de beleza</h2><a class="ver-todos" href="pages/catalogo.html?ritual=autocuidado">Ver todos <i data-lucide="arrow-right"></i></a></div></div>
+      <div class="rituais-grade">
+        <div class="rituais-cards" id="rituais"></div>
+        <aside class="guia-card revelar">
+          <p class="pretitulo">Guia de fragrâncias</p>
+          <h3>Encontre e faça seu perfume durar mais</h3>
+          <ul>
+            <li><i data-lucide="flower-2"></i> Famílias olfativas: floral, gourmand, amadeirado…</li>
+            <li><i data-lucide="sparkles"></i> Como aplicar nos pontos de pulsação</li>
+            <li><i data-lucide="layers"></i> Camadas: loção + splash + perfume</li>
+          </ul>
+          <a class="btn btn-primario btn-sm" href="pages/quiz-fragrancia.html">Explorar</a>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-lanc">
+    <div class="container">
+      <div class="cabecalho-secao">
+        <div class="cabecalho-secao__titulo"><h2 id="t-lanc">Lançamentos e escolhas da especialista</h2><a class="ver-todos" href="pages/lancamentos.html">Ver todos <i data-lucide="arrow-right"></i></a></div>
+        <div class="setas"><button class="seta" data-carrossel="lancamentos" data-dir="-1" aria-label="Lançamentos anteriores"><i data-lucide="chevron-left"></i></button><button class="seta" data-carrossel="lancamentos" data-dir="1" aria-label="Próximos lançamentos"><i data-lucide="chevron-right"></i></button></div>
+      </div>
+      <div class="carrossel" id="lancamentos"><div class="carrossel__trilho" id="lancamentos-trilho"></div></div>
+    </div>
+  </section>
+
+  <section class="secao-curta" aria-label="Promoções">
+    <div class="container promos">
+      <article class="promo promo--1 revelar">
+        <p class="promo__pre">Temporada de brilho</p>
+        <p class="promo__titulo">Até 30% OFF em mais vendidos</p>
+        <p>Splashes, manteigas e esfoliantes selecionados. Oferta fictícia (AINDA EM DEFINIÇÃO).</p>
+        <a class="btn btn-primario btn-sm" href="pages/ofertas.html">Aproveitar</a>
+        <div class="promo__imgs" aria-hidden="true" data-produtos-img="p23,p10"></div>
+      </article>
+      <article class="promo promo--2 revelar">
+        <p class="promo__pre">Acabou de chegar</p>
+        <p class="promo__titulo">Novidades que você vai amar</p>
+        <p>Fragrâncias e skincare recém-lançados para renovar seu ritual.</p>
+        <a class="btn btn-secundario btn-sm" href="pages/lancamentos.html">Descobrir</a>
+        <div class="promo__imgs" aria-hidden="true" data-produtos-img="p34,p8"></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="secao secao--rosa" aria-label="Mais vendidos e recomendações">
+    <div class="container mv-grade">
+      <div class="card"><div class="card__topo"><h2 class="h3">Mais vendidos</h2><a class="ver-todos" href="pages/catalogo.html?ordem=vendidos">Ver todos</a></div><ol class="ranking" id="mais-vendidos"></ol></div>
+      <div class="card"><div class="card__topo"><div><h2 class="h3 mb-0">Feito para você</h2><p class="texto-suave mb-0" id="fpv-sub"></p></div></div><div class="fpv-grade" id="feito-para-voce"></div></div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-quiz">
+    <div class="container">
+      <div class="quiz-cta revelar">
+        <div>
+          <p class="pretitulo">Quiz de fragrância</p>
+          <h2 id="t-quiz">Descubra sua fragrância ideal</h2>
+          <p>Responda 6 perguntas rápidas sobre ocasião, estação e notas preferidas e receba recomendações feitas para você.</p>
+          <a class="btn btn-secundario btn-lg" href="pages/quiz-fragrancia.html">Fazer o quiz</a>
+        </div>
+        <div class="quiz-cta__notas" aria-hidden="true"><span><i data-lucide="flower-2"></i>Flores</span><span><i data-lucide="cherry"></i>Frutas</span><span><i data-lucide="candy"></i>Baunilha</span><span><i data-lucide="trees"></i>Madeiras</span><span><i data-lucide="citrus"></i>Cítricos</span><span><i data-lucide="flame"></i>Especiarias</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao--branca" aria-labelledby="t-kits">
+    <div class="container">
+      <div class="kits-topo"><div><h2 id="t-kits">Kits para presente</h2><p class="texto-suave mb-0" id="kits-texto"></p></div><div class="kits-abas" id="kits-abas" role="group" aria-label="Datas comemorativas"></div></div>
+      <div class="grade-produtos" id="kits-home"></div>
+      <p class="aviso-presente"><i data-lucide="gift"></i> Todos os pedidos podem receber embalagem para presente com mensagem personalizada. <a href="pages/kits-presentes.html">Monte seu kit</a></p>
+    </div>
+  </section>
+
+  <section class="secao secao--rosa" aria-labelledby="t-dep">
+    <div class="container"><h2 id="t-dep" class="texto-centro">O que dizem nossas clientes</h2><div class="grade-3 mt-1" id="depoimentos"></div></div>
+  </section>
+
+  <section class="secao" aria-labelledby="t-lojas">
+    <div class="container">
+      <div class="cabecalho-secao"><div class="cabecalho-secao__titulo"><h2 id="t-lojas">Nossas lojas</h2><a class="ver-todos" href="pages/lojas.html">Ver todas <i data-lucide="arrow-right"></i></a></div></div>
+      <div class="grade-3" id="lojas-home"></div>
+    </div>
+  </section>
+
+  <section class="secao-curta secao--branca" aria-labelledby="t-insta">
+    <div class="container">
+      <div class="cabecalho-secao"><div class="cabecalho-secao__titulo"><h2 id="t-insta">@nomedamarca no Instagram</h2><a class="ver-todos" href="#">Seguir (AINDA EM DEFINIÇÃO) <i data-lucide="arrow-right"></i></a></div></div>
+      <div class="instagram" id="instagram"></div>
+    </div>
+  </section>
+</main>
+<div id="rodape"></div>
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/dados.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/carrinho.js"></script>
+  <script src="js/carrossel.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

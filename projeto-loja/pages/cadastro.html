@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar conta | Nome da Marca</title>
+  <meta name="description" content="Cadastre-se e ganhe pontos de boas-vindas.">
+  <meta name="theme-color" content="#4A0D1A">
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="acesso" data-page="cadastro">
+<main id="conteudo" class="acesso">
+  <section class="acesso__visual">
+    <div data-logo="clara"></div>
+    <div class="acesso__frase">
+      <p class="pretitulo">Bem-vinda</p>
+      <h1 data-slogan>Sua essência, sua assinatura.</h1>
+      <p>Favoritos, sacola, pedidos, amostras, consultorias e pontos de fidelidade — tudo em um só lugar, no site ou na loja.</p>
+    </div>
+    <div class="acesso__produtos" aria-hidden="true" data-produtos-img="p16,p1,p26"></div>
+  </section>
+  <section class="acesso__form">
+    <div class="card-acesso card-acesso--largo">
+      <a class="voltar-loja" href="login.html"><i data-lucide="arrow-left"></i> Já tenho conta</a>
+      <h2>Criar conta</h2>
+      <p class="texto-suave">Ganhe 100 pontos de boas-vindas e um cupom no seu aniversário.</p>
+      <form id="form-cadastro" novalidate>
+        <div class="campo"><label for="c-nome">Nome completo</label><input id="c-nome" name="nome" autocomplete="name"></div>
+        <div class="campos-2">
+          <div class="campo"><label for="c-cpf">CPF</label><input id="c-cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00"></div>
+          <div class="campo"><label for="c-nasc">Data de nascimento</label><input id="c-nasc" name="nascimento" type="date"></div>
+        </div>
+        <div class="campos-2">
+          <div class="campo"><label for="c-email">E-mail</label><input id="c-email" name="email" type="email" autocomplete="email"></div>
+          <div class="campo"><label for="c-tel">Telefone / WhatsApp</label><input id="c-tel" name="telefone" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000"></div>
+        </div>
+        <div class="campos-2">
+          <div class="campo"><label for="c-senha">Senha</label><div class="campo-senha"><input id="c-senha" name="senha" type="password" autocomplete="new-password"><button type="button" class="btn-icone" data-mostrar-senha aria-label="Mostrar senha"><i data-lucide="eye"></i></button></div><p class="campo__ajuda">Mínimo de 6 caracteres.</p></div>
+          <div class="campo"><label for="c-conf">Confirmar senha</label><input id="c-conf" name="confirmar" type="password" autocomplete="new-password"></div>
+        </div>
+        <label class="check"><input type="checkbox" name="termos"> <span>Li e aceito os <a href="contato.html#termos" target="_blank">termos de uso</a> e a <a href="contato.html#privacidade" target="_blank">política de privacidade</a>.</span></label>
+        <label class="check"><input type="checkbox" name="marketing"> <span>Quero receber ofertas e novidades por e-mail e WhatsApp (opcional).</span></label>
+        <p class="nota-demo">Protótipo: use dados fictícios. As informações ficam apenas neste navegador.</p>
+        <button class="btn btn-primario btn-bloco btn-lg mt-1">Criar minha conta</button>
+      </form>
+    </div>
+  </section>
+</main>
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/carrinho.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrar | Nome da Marca</title>
+  <meta name="description" content="Acesse sua conta.">
+  <meta name="theme-color" content="#4A0D1A">
+  <link rel="icon" href="../assets/img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Nunito:wght@400;600;700;800&display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/login.css">
+  <link rel="stylesheet" href="../css/responsividade.css">
+</head>
+<body data-layout="acesso" data-page="login">
+<main id="conteudo" class="acesso">
+  <section class="acesso__visual">
+    <div data-logo="clara"></div>
+    <div class="acesso__frase">
+      <p class="pretitulo">Bem-vinda</p>
+      <h1 data-slogan>Sua essência, sua assinatura.</h1>
+      <p>Favoritos, sacola, pedidos, amostras, consultorias e pontos de fidelidade — tudo em um só lugar, no site ou na loja.</p>
+    </div>
+    <div class="acesso__produtos" aria-hidden="true" data-produtos-img="p16,p1,p26"></div>
+  </section>
+  <section class="acesso__form">
+    <div class="card-acesso">
+      <a class="voltar-loja" href="../index.html"><i data-lucide="arrow-left"></i> Voltar à loja</a>
+      <h2>Entrar</h2>
+      <p class="texto-suave">Acesse com seu CPF ou e-mail.</p>
+      <p class="msg msg--info" id="login-aviso" hidden></p>
+      <p class="msg msg--ok" id="login-sessao" hidden></p>
+      <form id="form-login" novalidate>
+        <fieldset class="seletor-perfil"><legend class="sr-only">Perfil de acesso</legend>
+          <label><input type="radio" name="perfil" value="cliente" checked> Cliente</label>
+          <label><input type="radio" name="perfil" value="atendente"> Atendente / equipe</label>
+        </fieldset>
+        <div class="campo"><label for="identificador">CPF ou e-mail</label><input id="identificador" name="identificador" autocomplete="username" placeholder="000.000.000-00 ou seu@email.com"></div>
+        <div class="campo"><label for="senha">Senha</label><div class="campo-senha"><input id="senha" name="senha" type="password" autocomplete="current-password"><button type="button" class="btn-icone" data-mostrar-senha aria-label="Mostrar senha"><i data-lucide="eye"></i></button></div></div>
+        <div class="linha-acesso"><label class="check mb-0"><input type="checkbox"> <span>Lembrar de mim</span></label><button type="button" class="link-btn" id="esqueci-senha">Esqueci minha senha</button></div>
+        <button class="btn btn-primario btn-bloco btn-lg">Entrar</button>
+      </form>
+      <p class="texto-centro mt-1">Ainda não tem conta? <a href="cadastro.html">Criar conta</a></p>
+      <p class="divisor">Acesso de demonstração</p>
+      <div class="demo-botoes">
+        <button class="btn btn-secundario" data-demo="cliente">Entrar como Cliente</button>
+        <button class="btn btn-secundario" data-demo="atendente">Entrar como Atendente</button>
+        <button class="btn btn-secundario" data-demo="administrador">Entrar como Administrador</button>
+      </div>
+      <p class="nota-demo">Logins fictícios: maria@demo.com, juliana@demo.com (atendente) e admin@demo.com — senha 123456.</p>
+    </div>
+  </section>
+</main>
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/dados.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/carrinho.js"></script>
+</body>
+</html>
